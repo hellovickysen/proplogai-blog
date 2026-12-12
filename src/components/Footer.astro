@@ -32,33 +32,19 @@ const year = new Date().getFullYear();
         </p>
       </div>
 
-      <!-- Right: Subscribe card -->
-      <div class="flex items-start lg:justify-end">
-        <div class="w-full max-w-sm rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6">
-          <p class="font-mono text-[10px] uppercase tracking-[0.15em] text-violet-400/70 mb-2">
-            Weekly Trading Insights
-          </p>
-          <p class="text-[15px] font-semibold text-white leading-snug mb-1.5">
-            One useful read for the week ahead.
-          </p>
-          <p class="text-xs text-white/35 mb-5">
-            Trading psychology tips, discipline strategies, and platform updates.
-          </p>
-          <div class="flex gap-2">
-            <input
-              type="email"
-              placeholder="you@domain.com"
-              class="flex-1 rounded-lg border border-white/10 bg-black/40 px-3.5 py-2.5 text-sm text-white outline-none placeholder:text-white/25 focus:border-violet-400/40"
-            />
-          </div>
-          <button
-            class="mt-3 w-full rounded-lg py-2.5 text-sm font-bold text-[#08080f]"
-            style="background:linear-gradient(120deg,#a78bfa,#22d3ee);"
-          >
-            Subscribe
-          </button>
-        </div>
-      </div>
+      <aside aria-labelledby="newsletter-heading" class="w-full max-w-sm rounded-2xl border border-white/10 bg-white/[0.025] p-6 lg:justify-self-end">
+        <p class="mb-3 font-mono text-[11px] uppercase tracking-[0.15em] text-[#91efda]">Weekly Trading Insights</p>
+        <h2 id="newsletter-heading" class="font-display text-xl font-semibold leading-snug text-white">
+          What would you do again, even if the trade lost?
+        </h2>
+        <p class="mb-5 mt-3 text-sm leading-relaxed text-slate-300">
+          Get one free, two-minute journal exercise each week. Use any journal you like.
+        </p>
+        <a href="https://proplogai.com/newsletter" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#91efda] px-5 py-3 text-sm font-semibold text-[#08080f] hover:bg-[#b0f7e7] focus-visible:outline-white">
+          Read a sample and sign up <span aria-hidden="true">→</span>
+        </a>
+        <p class="mt-3 text-xs text-slate-300">Confirm by email. Unsubscribe anytime.</p>
+      </aside>
     </div>
 
     <!-- ── Divider ── -->
