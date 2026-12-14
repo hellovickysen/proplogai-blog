@@ -1,0 +1,46 @@
+<aside aria-label="Weekly Trading Insights" class="mt-10 border-l-2 border-[#91efda] py-1 pl-5">
+  <p class="mb-2 font-mono text-[11px] uppercase tracking-[0.15em] text-[#91efda]">Try this in your journal</p>
+  <p class="text-base leading-relaxed text-slate-100">Pick one trade from this week. What did you plan to do, and what did you actually do?</p>
+  <h2 class="mt-5 font-display text-xl font-semibold text-white">Get the free trading journal checklist</h2>
+  <p class="mt-2 text-sm leading-relaxed text-slate-300">Subscribe to Weekly Trading Insights for the printable checklist and one short exercise each week.</p>
+  <form id="article-insights" hidden method="post" action="/api/marketing/subscribe" class="mt-4 max-w-xl">
+    <label for="insights-email" class="text-sm text-slate-200">Email address</label>
+    <input type="text" name="website" tabindex="-1" hidden autocomplete="off" aria-hidden="true" />
+    <div class="mt-1 flex flex-col gap-2 sm:flex-row">
+      <input type="email" required id="insights-email" name="email" autocomplete="email" maxlength="254" placeholder="you@example.com" aria-describedby="insights-consent" class="min-w-0 flex-1 rounded-lg border border-white/25 bg-black/40 px-3 py-3 text-base text-white placeholder:text-slate-400" />
+      <button type="submit" class="rounded-lg bg-[#91efda] px-5 py-3 text-sm font-semibold text-[#08080f] hover:bg-[#b0f7e7] disabled:opacity-60">Subscribe free</button>
+    </div>
+    <p id="insights-consent" class="mt-2 text-xs text-slate-300">Confirm by email. Unsubscribe anytime. <a class="underline" href="https://proplogai.com/privacy">Privacy</a></p>
+  </form>
+  <p id="insights-result" role="status" class="mt-2 text-sm text-[#91efda] empty:hidden"></p>
+  <a id="insights-link" href="https://proplogai.com/newsletter" class="mt-2 inline-block py-2 text-sm text-[#91efda] underline underline-offset-4">See a sample and subscribe →</a>
+</aside>
+<script is:inline type="module">
+  // Outside the production domain, keep the canonical signup link only.
+  if (location.origin==='https://proplogai.com' || location.origin==='https://www.proplogai.com') {
+    const form=document.querySelector('#article-insights');
+    const link=document.querySelector('#insights-link');
+    const result=document.querySelector('#insights-result');
+    try {
+      const {requestInsights,insightsStatus}=await import('/weekly-insights-v1.mjs');
+      const submit=form.querySelector('button');
+      form.addEventListener('submit',async event=>{
+        event.preventDefault();
+        if(submit.disabled)return;
+        submit.disabled=true;
+        const data=new FormData(form);
+        const input=form.querySelector('[type=email]');
+        input.readOnly=true;
+        result.textContent='Requesting your confirmation…';
+        const status=await requestInsights(data.get('email'),data.get('website'));
+        result.textContent=insightsStatus[status];
+        if(status==='requested'){form.reset();form.hidden=true;}
+        input.readOnly=false;
+        submit.disabled=false;
+      });
+      form.hidden=false;
+      link.textContent='Read a sample first →';
+      link.href='https://proplogai.com/newsletter#sample';
+    } catch { form.hidden=true; }
+  }
+</script>
